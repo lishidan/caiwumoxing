@@ -1,0 +1,139 @@
+.profit-table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.table-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 16px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.profit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.profit-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.profit-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.15s;
+}
+
+.col-item {
+  width: 30%;
+  min-width: 200px;
+}
+
+.col-num {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 500;
+  color: #374151;
+}
+
+.col-ratio {
+  text-align: right;
+  white-space: nowrap;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.item-label {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.item-note {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* 行类型样式 */
+.row-normal td {
+  background: #fff;
+}
+
+.row-negative td {
+  background: #fff;
+}
+
+.row-subtotal td {
+  background: #f8fafc;
+  font-weight: 600;
+}
+
+.row-subtotal .item-label {
+  color: #1e40af;
+}
+
+.row-subtotal .col-num {
+  color: #1e40af;
+}
+
+.row-child td {
+  background: #fafbfc;
+  font-size: 12.5px;
+}
+
+.row-child .item-label {
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.row-child .col-num {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.row-total td {
+  background: #ecfdf5;
+  font-weight: 700;
+  border-bottom: 2px solid #10b981;
+}
+
+.row-total .item-label {
+  color: #065f46;
+}
+
+.row-total .col-num {
+  color: #065f46;
+}
+
+.row-total .col-ratio {
+  color: #065f46;
+  font-weight: 700;
+}
+
+/* 悬停效果 */
+.profit-table tbody tr:hover td {
+  background: #f0f4ff !important;
+}
+
+.profit-table tbody tr.row-total:hover td {
+  background: #d1fae5 !important;
+}
