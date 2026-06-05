@@ -93,6 +93,7 @@ function calcReverse(params) {
   const settledROI = realROI * inflationFactor;
   const netMarginPerGMV = (1 - returnRate / 100 - unshippedRefundRate / 100) * (grossMarginRate / 100) - lossRate / 100;
   const breakevenROI = netMarginPerGMV > 0 ? 1 / netMarginPerGMV : 0;
+  const breakevenROIRealtime = breakevenROI / inflationFactor;
 
   // 5. 流量倒推
   const yearBuyers = yearOrders;
@@ -107,7 +108,7 @@ function calcReverse(params) {
     yearOrders, yearExpressPacking, yearGoodsFulfillment, yearPurchaseCost,
     contributionMargin, yearPromoFee, yearTax, yearLoss, yearOtherCost,
     targetProfit, netProfitRate: targetProfitRate,
-    realROI, settledROI, breakevenROI,
+    realROI, settledROI, breakevenROI, breakevenROIRealtime,
     promoSales,
     yearBuyers, yearVisitors,
     toDaily, toMonthly, toRatio,
@@ -159,6 +160,7 @@ function calcForecast(params) {
   const settledROI = currentROI * inflationFactor;
   const netMarginPerGMV = (1 - returnRate / 100 - unshippedRefundRate / 100) * (grossMarginRate / 100) - lossRate / 100;
   const breakevenROI = netMarginPerGMV > 0 ? 1 / netMarginPerGMV : 0;
+  const breakevenROIRealtime = breakevenROI / inflationFactor;
 
   // 7. 流量
   const yearBuyers = yearOrders;
@@ -173,7 +175,7 @@ function calcForecast(params) {
     yearOrders, yearExpressPacking, yearGoodsFulfillment, yearPurchaseCost,
     contributionMargin, yearPromoFee, yearTax, yearLoss, yearOtherCost,
     targetProfit: yearNetProfit, netProfitRate,
-    realROI: currentROI, settledROI, breakevenROI,
+    realROI: currentROI, settledROI, breakevenROI, breakevenROIRealtime,
     promoSales,
     yearBuyers, yearVisitors,
     toDaily, toMonthly, toRatio,

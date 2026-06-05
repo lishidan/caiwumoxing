@@ -16,9 +16,12 @@ const KPI_OPTIONS = [
   {
     id: 'breakevenROI',
     title: '推广保本 ROI',
-    getValue: (r) => r.breakevenROI,
+    getValue: (r) => r.breakevenROIRealtime,
     format: (v) => v.toFixed(2),
-    desc: '低于此值即亏损',
+    subLabel: '真实保本',
+    getSubValue: (r) => r.breakevenROI,
+    formatSub: (v) => v.toFixed(2),
+    desc: '低于此值即亏损（实时口径）',
     color: '#f97316',
   },
   {

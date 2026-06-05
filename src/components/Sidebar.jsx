@@ -1,13 +1,7 @@
 import './Sidebar.css';
 
-const REVERSE_GROUPS = [
-  {
-    title: '1. 利润目标',
-    items: [
-      { key: 'targetProfit', label: '目标净利润（年度）', unit: '元' },
-      { key: 'targetProfitRate', label: '目标净利率', unit: '%' },
-    ],
-  },
+// 两个模式共享的参数组（第2、3、5、6组完全相同）
+const COMMON_GROUPS = [
   {
     title: '2. 商品与履约',
     items: [
@@ -22,13 +16,6 @@ const REVERSE_GROUPS = [
     items: [
       { key: 'returnRate', label: '退货率', unit: '%' },
       { key: 'unshippedRefundRate', label: '未发货退款率', unit: '%' },
-    ],
-  },
-  {
-    title: '4. 流量与推广',
-    items: [
-      { key: 'promoSalesRatio', label: '推广成交额占比', unit: '%' },
-      { key: 'inflationFactor', label: '推广数据膨胀系数', unit: '', hint: 'T+1日统计，15天归因机制' },
     ],
   },
   {
@@ -47,6 +34,25 @@ const REVERSE_GROUPS = [
   },
 ];
 
+const REVERSE_GROUPS = [
+  {
+    title: '1. 利润目标',
+    items: [
+      { key: 'targetProfit', label: '目标净利润（年度）', unit: '元' },
+      { key: 'targetProfitRate', label: '目标净利率', unit: '%' },
+    ],
+  },
+  ...COMMON_GROUPS.slice(0, 2), // 第2、3组
+  {
+    title: '4. 流量与推广',
+    items: [
+      { key: 'promoSalesRatio', label: '推广成交额占比', unit: '%' },
+      { key: 'inflationFactor', label: '推广数据膨胀系数', unit: '', hint: 'T+1日统计，15天归因机制' },
+    ],
+  },
+  ...COMMON_GROUPS.slice(2), // 第5、6组
+];
+
 const FORECAST_GROUPS = [
   {
     title: '1. 推广预算',
@@ -55,22 +61,7 @@ const FORECAST_GROUPS = [
       { key: 'currentROI', label: '当前实时ROI', unit: '' },
     ],
   },
-  {
-    title: '2. 商品与履约',
-    items: [
-      { key: 'grossMarginRate', label: '实际毛利率', unit: '%', hint: '已扣除运费后的毛利' },
-      { key: 'expressFee', label: '快递费', unit: '元' },
-      { key: 'packingFee', label: '打包费', unit: '元' },
-      { key: 'aov', label: '客单价 (AOV)', unit: '元' },
-    ],
-  },
-  {
-    title: '3. 退款',
-    items: [
-      { key: 'returnRate', label: '退货率', unit: '%' },
-      { key: 'unshippedRefundRate', label: '未发货退款率', unit: '%' },
-    ],
-  },
+  ...COMMON_GROUPS.slice(0, 2), // 第2、3组
   {
     title: '4. 流量与推广',
     items: [
@@ -78,20 +69,7 @@ const FORECAST_GROUPS = [
       { key: 'inflationFactor', label: '推广数据膨胀系数', unit: '', hint: 'T+1日统计，15天归因机制' },
     ],
   },
-  {
-    title: '5. 其他成本',
-    items: [
-      { key: 'taxRate', label: '税率', unit: '%', hint: '基于净销售额' },
-      { key: 'lossRate', label: '损耗率', unit: '%', hint: '基于GMV' },
-    ],
-    hasCustomCosts: true,
-  },
-  {
-    title: '6. 流量参数',
-    items: [
-      { key: 'conversionRate', label: '转化率', unit: '%' },
-    ],
-  },
+  ...COMMON_GROUPS.slice(2), // 第5、6组
 ];
 
 export default function Sidebar({ mode, params, updateParam }) {
